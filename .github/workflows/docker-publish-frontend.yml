@@ -1,11 +1,7 @@
 name: Publish Frontend Docker Image to GHCR
 
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
   workflow_dispatch:
-
 # Keep only the newest run for each branch or tag, while allowing release tags
 # and main to publish independently.
 concurrency:

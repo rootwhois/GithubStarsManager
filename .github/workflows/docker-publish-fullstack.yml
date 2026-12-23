@@ -1,25 +1,7 @@
 name: Publish Full-Stack Docker Image to GHCR
 
 on:
-  push:
-    branches: [main]
-    tags: ['v*']
-  pull_request:
-    branches: [main]
-    paths:
-      - 'Dockerfile.fullstack'
-      - 'Dockerfile.fullstack.dockerignore'
-      - 'docker-compose.fullstack.yml'
-      - '.github/workflows/docker-publish-fullstack.yml'
-      - 'package.json'
-      - 'package-lock.json'
-      - 'src/**'
-      - 'public/**'
-      - 'vite.config.ts'
-      - 'nginx.conf.template'
-      - 'server/**'
   workflow_dispatch:
-
 # A semver publication updates shared tags (for example 1 and 1.2), so tag
 # releases use one group. Branches and pull requests remain independent.
 concurrency:
