@@ -1,7 +1,13 @@
 name: Build Desktop App
 
 on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
   workflow_dispatch:
+
 # Tag builds must never be cancelled (each tag produces a release); branch and
 # PR runs supersede their own earlier runs instead of queueing behind them.
 concurrency:
